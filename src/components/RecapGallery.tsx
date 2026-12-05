@@ -1,4 +1,5 @@
 import React from 'react';
+import { Share2 } from 'lucide-react';
 
 const recapImages = [
   {
@@ -24,13 +25,25 @@ const recapImages = [
 ];
 
 const recapStats = [
-  { label: 'সুখের আহার', value: 2700, display: '2.7K' },
-  { label: 'রেশনিং প্রকল্প', value: 10, display: '10' },
-  { label: 'সুখের পোশাক', value: 103, display: '70 children · 33 women' },
-  { label: 'কম্বলই সম্বল', value: 200, display: '200' },
-  { label: 'বৃক্ষরোপণ', value: 1200, display: '1,200' },
+  { label: 'সুখের আহার', value: 2700, display: '2,700+' },
+  { label: 'রেশনিং প্রকল্প', value: 10, display: '10+' },
+  { label: 'সুখের পোশাক', value: 103, display: '70+ children · 33+ women' },
+  { label: 'কম্বলই সম্বল', value: 200, display: '200+' },
+  { label: 'বৃক্ষরোপণ', value: 1200, display: '1,200+' },
   { label: 'রক্তদান শিবির', value: 75, display: '75+' },
 ];
+
+const formatStatDisplay = (stat: (typeof recapStats)[number], progress: number) => {
+  const currentValue = Math.round(stat.value * progress);
+
+  if (stat.label === 'সুখের পোশাক') {
+    const children = Math.round((70 / stat.value) * currentValue);
+    const women = Math.round((33 / stat.value) * currentValue);
+    return `${children}+ children · ${women}+ women`;
+  }
+
+  return `${currentValue.toLocaleString()}+`;
+};
 
 const chartBaseline = 320;
 const chartBarWidth = 84;
@@ -38,7 +51,7 @@ const maxStatValue = Math.max(...recapStats.map((stat) => stat.value));
 const chartPositions = recapStats.map((stat, index) => {
   const x = 88 + index * 165;
   const height = 34 + Math.sqrt(stat.value / maxStatValue) * 220;
-  return { ...stat, x, top: chartBaseline - height, height };
+  return { ...stat, x, height };
 });
 
 const particlePoints = (x: number, top: number, height: number, index: number) => {
@@ -61,42 +74,112 @@ const particlePoints = (x: number, top: number, height: number, index: number) =
   return points.filter((point) => point.cy >= top);
 };
 
-const arcDots = (fromX: number, fromTop: number, toX: number, toTop: number, index: number) => {
-  const dots: { cx: number; cy: number; r: number; delay: number }[] = [];
-  const midX = (fromX + toX) / 2;
-  const peakY = Math.min(fromTop, toTop) - 82 - (index % 2) * 15;
-
-  for (let dot = 0; dot < 26; dot += 1) {
-    const t = dot / 25;
-    dots.push({
-      cx: (1 - t) ** 2 * fromX + 2 * (1 - t) * t * midX + t ** 2 * toX,
-      cy: (1 - t) ** 2 * fromTop + 2 * (1 - t) * t * peakY + t ** 2 * toTop,
-      r: 1.2 + (dot % 4) / 4,
-      delay: dot * 0.035,
-    });
-  }
-
-  return dots;
-};
-
 const RecapGallery = () => {
+  const sectionRef = React.useRef<HTMLElement>(null);
   const [isPaused, setIsPaused] = React.useState(false);
+  const [shareMessage, setShareMessage] = React.useState('');
+  const [chartProgress, setChartProgress] = React.useState(0);
+
+  React.useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    let animationFrame = 0;
+    let hasStarted = false;
+
+    const startChartAnimation = () => {
+      if (hasStarted) return;
+      hasStarted = true;
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) {
+        setChartProgress(1);
+        return;
+      }
+
+      const startTime = performance.now();
+      const duration = 1800;
+      const animate = (now: number) => {
+        const elapsed = Math.min((now - startTime) / duration, 1);
+        const easedProgress = 1 - (1 - elapsed) ** 3;
+        setChartProgress(easedProgress);
+
+        if (elapsed < 1) {
+          animationFrame = window.requestAnimationFrame(animate);
+        }
+      };
+
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) startChartAnimation();
+    }, { threshold: 0.25 });
+
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
+  const shareRecapSection = async () => {
+    const sectionUrl = 'https://achenasukh.com/#recap';
+    const shareText = '## Celebrating 7 Successful Years of Achena Sukh';
+
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: 'Celebrating 7 Successful Years of Achena Sukh',
+          text: shareText,
+          url: sectionUrl,
+        });
+        setShareMessage('Section link shared.');
+        return;
+      }
+
+      await navigator.clipboard.writeText(`${shareText}\n${sectionUrl}`);
+      setShareMessage('Section link copied.');
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+
+      console.error('Unable to share the recap section link:', error);
+      setShareMessage('Could not share the section link.');
+    }
+  };
 
   return (
     <section
+      ref={sectionRef}
+      id="recap"
       aria-labelledby="recap-heading"
-      className="border-y border-white/10 bg-[#0b0b0b] px-4 py-20 sm:py-24"
+      className="scroll-mt-24 border-y border-[#f7933f]/25 bg-gradient-to-br from-[#17100b] via-[#0b0b0b] to-[#0d160d] px-4 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#b0db9c]">
-            Moments that moved us
-          </p>
+          <div className="mb-3 flex flex-wrap items-center justify-center gap-3">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#f7933f]">
+              Moments that moved us
+            </p>
+            <button
+              type="button"
+              onClick={shareRecapSection}
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#f7933f]/40 px-4 py-2 text-sm font-semibold text-gray-200 transition-colors hover:border-[#b0db9c] hover:text-[#b0db9c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b0db9c]"
+            >
+              <Share2 size={16} aria-hidden="true" />
+              Share
+            </button>
+          </div>
+          {shareMessage && (
+            <p className="mb-3 text-sm text-gray-400" role="status" aria-live="polite">
+              {shareMessage}
+            </p>
+          )}
           <h2
             id="recap-heading"
-            className="bg-gradient-to-r from-white to-[#b0db9c] bg-clip-text text-4xl font-extrabold text-transparent md:text-5xl"
+            className="bg-gradient-to-r from-[#f8b15f] via-white to-[#b0db9c] bg-clip-text text-4xl font-extrabold text-transparent md:text-5xl"
           >
-            2026 Recap
+            Celebrating 7 Successful Years of Achena Sukh
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-300">
             A look back at the people, projects, and shared moments that shaped our year.
@@ -104,10 +187,16 @@ const RecapGallery = () => {
         </div>
 
         <div
-          className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-[0_20px_80px_rgba(0,0,0,0.45)]"
+          aria-label="Impact moments gallery"
+          className="relative overflow-hidden"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
+          <div className="px-5 py-5 sm:px-8">
+            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#b0db9c]">Moments in motion</p>
+            <p className="mt-2 text-sm text-gray-400">Scroll through the people and projects behind the impact.</p>
+          </div>
+
           <div
             className="recap-marquee-track flex w-max will-change-transform"
             style={{
@@ -135,13 +224,18 @@ const RecapGallery = () => {
             ))}
           </div>
 
-          <div className="border-t border-white/10 bg-[#111214] p-4 sm:p-8">
+        </div>
+
+        <div
+          aria-labelledby="impact-chart-heading"
+          className="mt-8 p-4 sm:p-8"
+        >
             <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#d6a947]">Impact in numbers</p>
-                <h3 className="mt-2 text-2xl font-bold text-white sm:text-3xl">আমাদের ২০২৬-এর প্রভাব</h3>
+                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#f7933f]">Impact in numbers</p>
+                <h3 id="impact-chart-heading" className="mt-2 text-2xl font-bold text-[#b0db9c] sm:text-3xl">Our 2026 Impact</h3>
               </div>
-              <p className="max-w-xs text-sm leading-6 text-gray-400 sm:text-right">প্রতিটি কণিকা আমাদের একসঙ্গে করা কাজের একটি ছোট্ট গল্প।</p>
+              <p className="max-w-xs text-sm leading-6 text-gray-400 sm:text-right">Every moment is a small story of what we accomplished together.</p>
             </div>
 
             <div className="overflow-x-auto pb-2">
@@ -149,27 +243,17 @@ const RecapGallery = () => {
                 <title id="particle-chart-title">2026 impact particle chart</title>
                 <desc id="particle-chart-description">Particle bars showing six Achena Sukh initiatives and their 2026 impact values.</desc>
                 <defs>
-                  <linearGradient id="particle-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f3c764" /><stop offset="1" stopColor="#9b6821" /></linearGradient>
+                  <linearGradient id="particle-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd08a" /><stop offset="0.45" stopColor="#f7933f" /><stop offset="1" stopColor="#b0db9c" /></linearGradient>
                   <filter id="particle-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
                 </defs>
                 <line x1="54" y1={chartBaseline + 2} x2="946" y2={chartBaseline + 2} stroke="#2a2b2d" />
-                {chartPositions.slice(0, -1).map((stat, index) => {
-                  const next = chartPositions[index + 1];
-                  return (
-                    <g key={`arc-${stat.label}`} opacity="0.8" filter="url(#particle-glow)">
-                      {arcDots(stat.x + chartBarWidth / 2, stat.top, next.x + chartBarWidth / 2, next.top, index).map((dot) => (
-                        <circle key={`${dot.cx}-${dot.cy}`} cx={dot.cx} cy={dot.cy} r={dot.r} fill="#d6a947" className="particle-float" style={{ animationDelay: `${dot.delay}s` }} />
-                      ))}
-                    </g>
-                  );
-                })}
                 {chartPositions.map((stat, index) => (
                   <g key={stat.label}>
-                    <rect x={stat.x} y={stat.top} width={chartBarWidth} height={stat.height} rx="10" fill="#1b1c1e" stroke="#27282a" />
-                    {particlePoints(stat.x, stat.top, stat.height, index).map((point) => (
-                      <circle key={`${point.cx}-${point.cy}`} cx={point.cx} cy={point.cy} r={point.r} fill="url(#particle-gold)" className="particle-shimmer" style={{ animationDelay: `${point.delay}s` }} />
+                    <rect x={stat.x} y={chartBaseline - stat.height * chartProgress} width={chartBarWidth} height={Math.max(1, stat.height * chartProgress)} rx="10" fill="#1b1c1e" stroke="#27282a" />
+                    {particlePoints(stat.x, chartBaseline - stat.height * chartProgress, stat.height * chartProgress, index).map((point) => (
+                      <circle key={`${point.cx}-${point.cy}`} cx={point.cx} cy={point.cy} r={point.r} fill={index % 3 === 1 ? "#ffffff" : "url(#particle-green)"} className="particle-shimmer" style={{ animationDelay: `${point.delay}s` }} />
                     ))}
-                    <text x={stat.x + chartBarWidth / 2} y={stat.top - 16} textAnchor="middle" fill="#f2f2f2" fontSize="16" fontWeight="700">{stat.display}</text>
+                    <text x={stat.x + chartBarWidth / 2} y={chartBaseline - stat.height * chartProgress - 16} textAnchor="middle" fill="#f2f2f2" fontSize="16" fontWeight="700">{formatStatDisplay(stat, chartProgress)}</text>
                     <text x={stat.x + chartBarWidth / 2} y={chartBaseline + 28} textAnchor="middle" fill="#b7b7b7" fontSize="13">{stat.label}</text>
                   </g>
                 ))}
@@ -179,13 +263,11 @@ const RecapGallery = () => {
             <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 sm:grid-cols-3 lg:grid-cols-6">
               {recapStats.map((stat) => (
                 <div key={stat.label} className="rounded-xl bg-white/[0.035] px-3 py-3 text-center">
-                  <p className="text-lg font-bold text-[#e5bc58]">{stat.display}</p>
+                  <p className="text-lg font-bold text-[#b0db9c]">{formatStatDisplay(stat, chartProgress)}</p>
                   <p className="mt-1 text-xs leading-5 text-gray-400">{stat.label}</p>
                 </div>
               ))}
             </div>
-          </div>
-
         </div>
 
       </div>
