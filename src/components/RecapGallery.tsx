@@ -3,24 +3,28 @@ import { Share2 } from 'lucide-react';
 
 const recapImages = [
   {
-    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1771808849/WhatsApp_Image_2026-02-21_at_14.56.17_dekwxp.jpg',
-    alt: 'Achena Sukh community outreach in 2026',
+    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1796460456/WhatsApp_Image_2026-08-01_at_13.01.17_ugdof1.jpg',
+    alt: 'Achena Sukh community moment, August 2026',
   },
   {
-    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1771808866/WhatsApp_Image_2026-02-23_at_06.34.32_erprxc.jpg',
-    alt: 'Achena Sukh volunteers serving the community in 2026',
+    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1796460456/WhatsApp_Image_2026-11-27_at_14.06.38_wzyx2m.jpg',
+    alt: 'Achena Sukh community moment, November 2026',
   },
   {
-    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1771808858/WhatsApp_Image_2026-02-23_at_06.34.31_cpc0cm.jpg',
-    alt: 'A 2026 Achena Sukh community moment',
+    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1795191711/WhatsApp_Image_2026-11-20_at_21.51.19_vl6s43.jpg',
+    alt: 'Achena Sukh community moment, November 2026',
   },
   {
-    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1789325386/WhatsApp_Image_2026-09-14_at_00.08.10_me0y7k.jpg',
-    alt: 'Achena Sukh project work in 2026',
+    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1792865427/WhatsApp_Image_2026-10-09_at_18.33.06_omhyao.jpg',
+    alt: 'Achena Sukh community moment, October 2026',
   },
   {
-    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1795199318/WhatsApp_Image_2026-11-20_at_23.55.49_vrzbgk.jpg',
-    alt: 'Achena Sukh team and community in 2026',
+    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1792864507/WhatsApp_Image_2026-10-10_at_20.59.54_jrs7y7.jpg',
+    alt: 'Achena Sukh community moment, October 2026',
+  },
+  {
+    src: 'https://res.cloudinary.com/dtbgkad9m/image/upload/v1790799356/WhatsApp_Image_2026-09-27_at_12.13.29_lgpb4u.jpg',
+    alt: 'Achena Sukh community moment, September 2026',
   },
 ];
 
@@ -177,7 +181,7 @@ const RecapGallery = () => {
           )}
           <h2
             id="recap-heading"
-            className="bg-gradient-to-r from-[#f8b15f] via-white to-[#b0db9c] bg-clip-text text-4xl font-extrabold text-transparent md:text-5xl"
+            className="bg-gradient-to-r from-[#ffd08a] via-[#f7933f] to-[#f7933f] bg-clip-text text-4xl font-extrabold text-transparent md:text-5xl"
           >
             Celebrating 7 Successful Years of Achena Sukh
           </h2>
@@ -192,11 +196,6 @@ const RecapGallery = () => {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="px-5 py-5 sm:px-8">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#b0db9c]">Moments in motion</p>
-            <p className="mt-2 text-sm text-gray-400">Scroll through the people and projects behind the impact.</p>
-          </div>
-
           <div
             className="recap-marquee-track flex w-max will-change-transform"
             style={{
@@ -233,7 +232,7 @@ const RecapGallery = () => {
             <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#f7933f]">Impact in numbers</p>
-                <h3 id="impact-chart-heading" className="mt-2 text-2xl font-bold text-[#b0db9c] sm:text-3xl">Our 2026 Impact</h3>
+                <h3 id="impact-chart-heading" className="mt-2 text-2xl font-bold text-[#f7933f] sm:text-3xl">Our 2026 Impact</h3>
               </div>
               <p className="max-w-xs text-sm leading-6 text-gray-400 sm:text-right">Every moment is a small story of what we accomplished together.</p>
             </div>
@@ -243,7 +242,7 @@ const RecapGallery = () => {
                 <title id="particle-chart-title">2026 impact particle chart</title>
                 <desc id="particle-chart-description">Particle bars showing six Achena Sukh initiatives and their 2026 impact values.</desc>
                 <defs>
-                  <linearGradient id="particle-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd08a" /><stop offset="0.45" stopColor="#f7933f" /><stop offset="1" stopColor="#b0db9c" /></linearGradient>
+                  <linearGradient id="particle-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd08a" /><stop offset="0.45" stopColor="#f7933f" /><stop offset="1" stopColor="#d96b1b" /></linearGradient>
                   <filter id="particle-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
                 </defs>
                 <line x1="54" y1={chartBaseline + 2} x2="946" y2={chartBaseline + 2} stroke="#2a2b2d" />
@@ -251,9 +250,9 @@ const RecapGallery = () => {
                   <g key={stat.label}>
                     <rect x={stat.x} y={chartBaseline - stat.height * chartProgress} width={chartBarWidth} height={Math.max(1, stat.height * chartProgress)} rx="10" fill="#1b1c1e" stroke="#27282a" />
                     {particlePoints(stat.x, chartBaseline - stat.height * chartProgress, stat.height * chartProgress, index).map((point) => (
-                      <circle key={`${point.cx}-${point.cy}`} cx={point.cx} cy={point.cy} r={point.r} fill={index % 3 === 1 ? "#ffffff" : "url(#particle-green)"} className="particle-shimmer" style={{ animationDelay: `${point.delay}s` }} />
+                      <circle key={`${point.cx}-${point.cy}`} cx={point.cx} cy={point.cy} r={point.r} fill="url(#particle-orange)" className="particle-shimmer" style={{ animationDelay: `${point.delay}s` }} />
                     ))}
-                    <text x={stat.x + chartBarWidth / 2} y={chartBaseline - stat.height * chartProgress - 16} textAnchor="middle" fill="#f2f2f2" fontSize="16" fontWeight="700">{formatStatDisplay(stat, chartProgress)}</text>
+                    <text x={stat.x + chartBarWidth / 2} y={chartBaseline - stat.height * chartProgress - 16} textAnchor="middle" fill="#f8b15f" fontSize="16" fontWeight="700">{formatStatDisplay(stat, chartProgress)}</text>
                     <text x={stat.x + chartBarWidth / 2} y={chartBaseline + 28} textAnchor="middle" fill="#b7b7b7" fontSize="13">{stat.label}</text>
                   </g>
                 ))}
@@ -263,7 +262,7 @@ const RecapGallery = () => {
             <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 sm:grid-cols-3 lg:grid-cols-6">
               {recapStats.map((stat) => (
                 <div key={stat.label} className="rounded-xl bg-white/[0.035] px-3 py-3 text-center">
-                  <p className="text-lg font-bold text-[#b0db9c]">{formatStatDisplay(stat, chartProgress)}</p>
+                  <p className="text-lg font-bold text-[#f7933f]">{formatStatDisplay(stat, chartProgress)}</p>
                   <p className="mt-1 text-xs leading-5 text-gray-400">{stat.label}</p>
                 </div>
               ))}
