@@ -31,7 +31,7 @@ const recapImages = [
 const recapStats = [
   { label: 'সুখের আহার', value: 2700, display: '2,700+' },
   { label: 'রেশনিং প্রকল্প', value: 10, display: '10+' },
-  { label: 'সুখের পোশাক', value: 103, display: '70+ children · 33+ women' },
+  { label: 'সুখের পোশাক', value: 103, display: '70+ children · 33 women' },
   { label: 'কম্বলই সম্বল', value: 200, display: '200+' },
   { label: 'বৃক্ষরোপণ', value: 1200, display: '1,200+' },
   { label: 'রক্তদান শিবির', value: 75, display: '75+' },
@@ -43,7 +43,7 @@ const formatStatDisplay = (stat: (typeof recapStats)[number], progress: number) 
   if (stat.label === 'সুখের পোশাক') {
     const children = Math.round((70 / stat.value) * currentValue);
     const women = Math.round((33 / stat.value) * currentValue);
-    return `${children}+ children · ${women}+ women`;
+    return `${children}+ children · ${women} women`;
   }
 
   return `${currentValue.toLocaleString()}+`;
