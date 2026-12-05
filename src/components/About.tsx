@@ -10,12 +10,12 @@ const Stat = ({
   value: string;
   label: string;
 }) => (
-  <div className="flex items-center gap-3 rounded-xl bg-[#101010] border border-white/10 p-4 hover:border-[#b0db9c]/40 transition">
-    <div className="h-10 w-10 rounded-full bg-[#b0db9c]/15 flex items-center justify-center ring-1 ring-[#b0db9c]/25">
-      <Icon className="h-5 w-5 text-[#b0db9c]" aria-hidden="true" />
+  <div className="flex items-center gap-2 rounded-xl bg-[#101010] border border-white/10 p-2 sm:gap-3 sm:p-4 hover:border-[#b0db9c]/40 transition">
+    <div className="h-8 w-8 shrink-0 rounded-full bg-[#b0db9c]/15 flex items-center justify-center ring-1 ring-[#b0db9c]/25 sm:h-10 sm:w-10">
+      <Icon className="h-4 w-4 text-[#b0db9c] sm:h-5 sm:w-5" aria-hidden="true" />
     </div>
-    <div>
-      <div className="text-xl font-semibold text-white">{value}</div>
+    <div className="min-w-0">
+      <div className="text-base font-semibold text-white sm:text-xl">{value}</div>
       <div className="text-sm text-gray-400">{label}</div>
     </div>
   </div>
@@ -68,11 +68,11 @@ const About = () => {
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Stat icon={Heart} value="100,000+" label="People served" />
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
+              <Stat icon={Heart} value="150,000+" label="People served" />
               <Stat icon={Target} value="5+" label="Years of experience" />
               <Stat icon={Users} value="75+" label="Villages covered" />
-              <Stat icon={Award} value="4,000+" label="Hours of work" />
+              <Stat icon={Award} value="5,000+" label="Hours of work" />
             </div>
           </div>
         </div>

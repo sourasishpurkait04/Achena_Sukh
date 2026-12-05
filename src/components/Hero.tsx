@@ -49,7 +49,7 @@ const Hero = () => {
       {/* Content */}
       <div className="relative z-10 w-full">
         <div className="mx-auto max-w-4xl px-4 py-[clamp(4rem,8vh,6rem)] text-center">
-          <h1 className="text-[clamp(1.35rem,7vw,2.25rem)] leading-tight sm:text-5xl md:text-7xl font-extrabold mb-3 bg-gradient-to-r from-white to-[#b0db9c] bg-clip-text text-transparent tracking-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">
+          <h1 className="text-[clamp(1.35rem,7vw,2.25rem)] leading-tight sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-3 bg-gradient-to-r from-white to-[#b0db9c] bg-clip-text text-transparent tracking-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">
             <span className="block sm:inline">Empowering Sundarban,</span>{' '}<span className="block sm:inline">Inspiring Change</span>
 
           </h1>
@@ -59,7 +59,7 @@ const Hero = () => {
             Achena Sukh | Estd: 22/03/2020
           </div>
 
-          <p className="text-lg md:text-2xl mb-10 text-gray-100/90 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]">
+          <p className="text-lg md:text-xl lg:text-2xl mb-10 text-gray-100/90 max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]">
             A registered nonprofit charitable trust serving Sundarban and West Bengal communities through education, health, relief, dignity, and community development.
             <br />
             Reg no. - IV-190400062/2021
@@ -68,25 +68,25 @@ const Hero = () => {
           <div className="flex flex-row gap-2 justify-center sm:gap-4">
             <Link
               to="/donation"
-              className="inline-flex flex-[0.9] min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#b0db9c] px-2 py-3 text-xs text-black sm:flex-none sm:gap-2 sm:px-8 sm:py-4 sm:text-base font-semibold shadow-lg transition
+              className="inline-flex h-[52px] w-[200px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#b0db9c] px-3 text-sm text-black sm:h-[64px] sm:w-[200px] sm:gap-2 sm:px-4 sm:text-base font-semibold shadow-lg transition
                          hover:bg-white hover:shadow-[0_0_30px_rgba(176,219,156,0.6)]
                          active:scale-[0.99]
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b0db9c] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
               aria-label="Donate Now"
             >
               <span>Donate Now</span>
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="h-6 w-6" />
             </Link>
             <a
               href="#project-progress-heading"
 
 
-              className="inline-flex flex-[1.3] min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#FFEFD2] px-2 py-3 text-xs text-black sm:flex-none sm:gap-2 sm:px-8 sm:py-4 sm:text-base font-semibold shadow-lg transition
+              className="inline-flex h-[52px] w-[200px] items-center justify-center whitespace-nowrap rounded-full bg-[#FFEFD2] px-3 text-sm text-black sm:h-[64px] sm:w-[200px] sm:px-4 sm:text-base font-semibold shadow-lg transition
                          hover:bg-[#f5dfb7] active:scale-[0.99]
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFEFD2] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-              aria-label="Donate for Sundarban"
+              aria-label="Become Part of Sundarban"
             >
-              <span>Donate for Sundarban</span>
+              <span>Become Part of Sundarban</span>
             </a>
           </div>          
         </div>

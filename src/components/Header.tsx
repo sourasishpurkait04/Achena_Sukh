@@ -60,7 +60,7 @@ const Header = () => {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8" role="navigation" aria-label="Primary">
+          <nav className="hidden lg:flex items-center gap-8" role="navigation" aria-label="Primary">
             <Link to="/" className="hover:text-[#b0db9c] text-lg transition-colors">
               Home
             </Link>
@@ -86,7 +86,7 @@ const Header = () => {
 
           {/* Mobile toggle */}
           <button
-            className="md:hidden rounded-lg p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b0db9c]"
+            className="lg:hidden rounded-lg p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b0db9c]"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
@@ -100,7 +100,7 @@ const Header = () => {
         {mobileOpen && (
           <div
             id="mobile-menu"
-            className="md:hidden mt-4 py-6 bg-[#1f1f1f]/95 backdrop-blur-md rounded-xl border border-white/10 relative z-50"
+            className="lg:hidden mt-4 py-6 bg-[#1f1f1f]/95 backdrop-blur-md rounded-xl border border-white/10 relative z-50"
           >
             <nav className="flex flex-col gap-5 px-6" aria-label="Mobile">
               <Link

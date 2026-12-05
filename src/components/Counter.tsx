@@ -3,7 +3,7 @@ import { Users, Heart, Award } from 'lucide-react';
 
 type Counts = { projects: number; lives: number; members: number };
 
-const TARGET: Counts = { projects: 10, lives: 100000, members: 45 };
+const TARGET: Counts = { projects: 10, lives: 150000, members: 50 };
 
 function useCountUp(isActive: boolean, target: number, duration = 1400) {
   const [value, setValue] = React.useState(0);
@@ -45,15 +45,15 @@ const StatCard = ({
 }) => (
   <div className="group relative isolate">
     <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-white/5 to-white/0 opacity-0 group-hover:opacity-100 transition-opacity" />
-    <div className="rounded-2xl bg-[#1a1a1a] border border-white/10 p-8 text-center shadow-sm transition-all duration-300 group-hover:shadow-[0_10px_40px_rgba(176,219,156,0.12)] focus-within:ring-2 focus-within:ring-[#b0db9c]">
-      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#b0db9c]/15 ring-1 ring-[#b0db9c]/25">
-        <Icon className="h-7 w-7 text-[#b0db9c]" aria-hidden="true" />
+    <div className="rounded-2xl bg-[#1a1a1a] border border-white/10 p-2 sm:p-5 md:p-8 text-center shadow-sm transition-all duration-300 group-hover:shadow-[0_10px_40px_rgba(176,219,156,0.12)] focus-within:ring-2 focus-within:ring-[#b0db9c]">
+      <div className="mx-auto mb-3 flex h-8 w-8 md:h-14 md:w-14 items-center justify-center rounded-full bg-[#b0db9c]/15 ring-1 ring-[#b0db9c]/25">
+        <Icon className="h-4 w-4 md:h-7 md:w-7 text-[#b0db9c]" aria-hidden="true" />
       </div>
-      <div className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#b0db9c]" aria-live="polite">
+      <div className="text-base sm:text-3xl md:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-[#b0db9c] whitespace-nowrap" aria-live="polite">
         {value.toLocaleString()}
         {suffix}
       </div>
-      <p className="mt-1 text-lg text-gray-300">{label}</p>
+      <p className="mt-1 text-xs sm:text-base md:text-lg text-gray-300">{label}</p>
     </div>
   </div>
 );
@@ -97,7 +97,7 @@ const Counter = () => {
   return (
     <section ref={sectionRef} className="py-20 bg-[#111]">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6">
           <StatCard icon={Award} label="Projects" value={projects} suffix="+" />
           <StatCard icon={Heart} label="Lives Impacted" value={lives} suffix="+" />
           <StatCard icon={Users} label="Team Members" value={members} suffix="+" />

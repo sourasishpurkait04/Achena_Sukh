@@ -55,7 +55,7 @@ const CTAButton = ({
   external?: boolean;
 }) => {
   const common =
-    "inline-flex items-center justify-center rounded-full px-6 py-3 text-lg font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#b0db9c] focus-visible:ring-offset-black";
+    "inline-flex min-w-0 items-center justify-center whitespace-nowrap rounded-full px-2 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#b0db9c] focus-visible:ring-offset-black sm:px-6 sm:text-lg";
   const styles =
     variant === "primary"
       ? "bg-[#b0db9c] text-black hover:bg-white shadow-lg hover:shadow-[0_0_30px_rgba(176,219,156,0.35)]"
@@ -122,7 +122,7 @@ const Story = () => {
                 forgotten. Join the movement to uplift lives with purpose.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:gap-4">
                 <CTAButton href="/donation">Donate now</CTAButton>
                 <CTAButton href="/core-members" variant="secondary">
                   Our core team
@@ -130,7 +130,7 @@ const Story = () => {
               </div>
 
               <div className="mt-10 grid grid-cols-3 gap-4 max-w-xl">
-                <Stat value="10k+" label="Meals & clothing delivered" />
+                <Stat value="15k+" label="Meals & clothing delivered" />
                 <Stat value="1.2k" label="Students supported" />
                 <Stat value="13+" label="Supporting home building" />
               </div>

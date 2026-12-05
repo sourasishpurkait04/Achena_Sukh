@@ -54,7 +54,7 @@ const Project1 = () => {
           <button
             type="button"
             onClick={openProjectDetails}
-            className="group relative block min-h-[76vh] w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b0db9c] focus-visible:ring-inset sm:min-h-[88vh] lg:min-h-[110vh]"
+            className="group relative block min-h-[76vh] w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b0db9c] focus-visible:ring-inset sm:min-h-[72vh] md:min-h-[68vh] lg:min-h-[88vh]"
             aria-label="Open Monoranjan-Sukh Niketan project details"
           >
             <img

@@ -6,6 +6,7 @@ import Hero from './components/Hero';
 import Counter from './components/Counter';
 import Project1 from './components/Project1';
 import Members from './components/Members';
+import RecapGallery from './components/RecapGallery';
 import Projects from './components/Projects';
 import About from './components/About';
 import Reviews from './components/Reviews';
@@ -30,6 +31,7 @@ function Home() {
       <Hero />
       <Counter />
       <Members />
+      <RecapGallery />
       <Project1 />
 
       <section aria-label="Durga Puja campaign" className="border-y border-white/10 bg-[#0b0b0b] px-4 py-16 sm:py-20">

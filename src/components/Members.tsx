@@ -96,20 +96,20 @@ const Members = () => {
           </div>
         )}
 
-       <div className="flex justify-center gap-4 mt-10">
+       <div className="flex flex-row items-stretch justify-center gap-3 mt-10 sm:gap-4 sm:items-center">
   <Link
     to="/members"
-    className="inline-flex items-center gap-2 rounded-full bg-[#2b2b2b] px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-[#b0db9c] hover:text-black hover:scale-[1.03] shadow-lg hover:shadow-[0_0_30px_rgba(176,219,156,0.45)]"
+    className="inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-full bg-[#2b2b2b] px-2 py-3 text-xs font-semibold text-white transition-all duration-300 hover:bg-[#b0db9c] hover:text-black hover:scale-[1.03] shadow-lg hover:shadow-[0_0_30px_rgba(176,219,156,0.45)] sm:flex-none sm:gap-2 sm:px-8 sm:py-4 sm:text-lg"
   >
-    <span>View All Members</span>
+    <span className="whitespace-nowrap">View All Members</span>
     <ArrowRight className="w-5 h-5" />
   </Link>
 
   <Link
     to="/core-members"
-    className="inline-flex items-center gap-2 rounded-full bg-[#2b2b2b] px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-[#b0db9c] hover:text-black hover:scale-[1.03] shadow-lg hover:shadow-[0_0_30px_rgba(176,219,156,0.45)]"
+    className="inline-flex min-w-0 flex-1 items-center justify-center gap-1 rounded-full bg-[#2b2b2b] px-2 py-3 text-xs font-semibold text-white transition-all duration-300 hover:bg-[#b0db9c] hover:text-black hover:scale-[1.03] shadow-lg hover:shadow-[0_0_30px_rgba(176,219,156,0.45)] sm:flex-none sm:gap-2 sm:px-8 sm:py-4 sm:text-lg"
   >
-    <span>Core Members</span>
+    <span className="whitespace-nowrap">Core Members</span>
     <ArrowRight className="w-5 h-5" />
   </Link>
 </div>
