@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <body>
+    <form name="bootcamp-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="bootcamp-registration" />
+      <p>
+        <label>Leave this field empty: <input name="bot-field" /></label>
+      </p>
+      <input name="student-name" type="text" />
+      <select name="student-class">
+        <option value="5-9">Class 5–9</option>
+        <option value="10">Class 10</option>
+        <option value="11">Class 11</option>
+        <option value="12">Class 12</option>
+      </select>
+      <input name="school" type="text" />
+      <select name="stream">
+        <option value="Science">Science</option>
+        <option value="Commerce">Commerce</option>
+        <option value="Arts/Humanities">Arts / Humanities</option>
+        <option value="Other">Other</option>
+      </select>
+      <input name="email" type="email" />
+      <input name="student-phone" type="tel" />
+      <select name="interested-domain">
+        <option value="Artificial Intelligence">Artificial Intelligence</option>
+        <option value="Web development">Web development</option>
+        <option value="App development">App development</option>
+        <option value="Data science">Data science</option>
+        <option value="Cybersecurity">Cybersecurity</option>
+        <option value="Other">Other</option>
+      </select>
+      <input name="guardian-name" type="text" />
+      <input name="guardian-phone" type="tel" />
+      <input name="guardian-consent" type="checkbox" value="yes" />
+    </form>
+  </body>
+</html>

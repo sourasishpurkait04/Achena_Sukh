@@ -74,6 +74,10 @@ const Header = () => {
               Projects
             </Link>
 
+            <Link to="/bootcamp" className="hover:text-[#b0db9c] text-lg transition-colors">
+              Bootcamp
+            </Link>
+
             {/* NEW: Core Members */}
             <Link to="/core-members" className="hover:text-[#b0db9c] text-lg transition-colors">
               Core Members
@@ -130,6 +134,14 @@ const Header = () => {
                 onClick={closeMobile}
               >
                 Projects
+              </Link>
+
+              <Link
+                to="/bootcamp"
+                className="text-lg hover:text-[#b0db9c] transition-colors"
+                onClick={closeMobile}
+              >
+                Bootcamp
               </Link>
 
               {/* NEW: Core Members */}

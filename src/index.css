@@ -136,3 +136,28 @@ html, body {
     touch-action: manipulation;
   }
 }
+
+.bootcamp-benefit-grid > div > svg,
+.bootcamp-benefit-grid > div > h3 {
+  color: #fb923c;
+}
+
+.bootcamp-overview-copy {
+  color: #fb923c;
+}
+
+.bootcamp-event-date > div > p {
+  color: #fb923c;
+}
+
+.bootcamp-venue {
+  border-color: #fb923c;
+  background-color: rgb(251 146 60 / 0.08);
+  color: #fb923c;
+}
+
+@media (max-width: 639px) {
+  .bootcamp-hero-title {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+}
